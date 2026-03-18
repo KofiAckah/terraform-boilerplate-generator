@@ -24,10 +24,41 @@ generate_terraform(){
   log_section_end "Terraform File Setup" "success"
 }
 
+clear_logs(){
+  log_warn "User initiated log clearing. This action cannot be undone."
+  read -p "Are you sure you want to clear the logs? (y/N): " confirmation
+
+  # check if user answer
+  if [[ "$confirmation" == "y" || "$confirmation" == "Y" ]]; then
+    if [ -f "$LOG_FILE" ]; then
+      > "$LOG_FILE"
+      log_info "Cleared log file: $LOG_FILE"
+    else
+      log_warn "Log file does not exist: $LOG_FILE"
+    fi
+  else 
+    log_warn "Log clearing aborted by user."
+  fi
+}
+
 # Main function
 main() {
-  check_terraform
-  generate_terraform
+  # check_terraform
+  # generate_terraform
+
+
+  echo "1. Create Terraform Files"
+  echo "2. Clear Logs"
+  read -p "Select an option (1 or 2): " choice
+
+  if [ "$choice" == "1" ]; then
+    check_terraform
+    generate_terraform
+  elif [ "$choice" == "2" ]; then
+    clear_logs
+  else
+    log_error "Invalid selection. Exiting."
+  fi
 }
 
 # Run main function
