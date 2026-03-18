@@ -21,8 +21,16 @@ readonly LOG_LEVEL_FATAL=4
 # Set log level from environment variable or default to INFO
 LOG_LEVEL=${LOG_LEVEL:-$LOG_LEVEL_INFO}
 
-LOG_FOLDER=${LOG_FOLDER:-"logs"}
-LOG_FILE=${LOG_FILE:-"$LOG_FOLDER/setup.log"}
+# Get the absolute path of the directory where util.sh is located
+UTIL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Get the Project Root (one level up from 'scripts/')
+PROJECT_ROOT="$(dirname "$UTIL_DIR")"
+
+# LOG_FOLDER=${LOG_FOLDER:-"logs"}
+# LOG_FILE=${LOG_FILE:-"$LOG_FOLDER/setup.log"}
+LOG_FOLDER="$PROJECT_ROOT/logs"
+LOG_FILE="$LOG_FOLDER/setup.log"
 
 # Initialize log file with header
 init_logging(){

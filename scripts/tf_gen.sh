@@ -19,6 +19,8 @@ generate_terraform(){
     fi
   done
 
+  log_info "Terraform files created at $(pwd)"
+
   log_section_end "Terraform File Setup" "success"
 }
 
